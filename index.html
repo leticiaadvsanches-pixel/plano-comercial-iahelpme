@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano Estratégico Anual - IA help.me</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: url('https://i.imgur.com/zHQAYSd.png') center top fixed; background-size: 100% auto; padding: 20px; color: #333; min-height: 100vh; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #E67817 0%, #F28C28 100%); color: white; padding: 50px 40px; text-align: center; }
+        .header .brand { font-size: 3.5em; margin-bottom: 10px; font-weight: 700; letter-spacing: 3px; }
+        .header h1 { font-size: 2.8em; margin-bottom: 10px; font-weight: 700; }
+        .header p { font-size: 1.3em; opacity: 0.95; }
+        .content { padding: 40px; }
+        .section { margin-bottom: 50px; }
+        .section-title { font-size: 2em; color: #E67817; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 4px solid #E67817; font-weight: 700; }
+        .intro-text { font-size: 1.15em; line-height: 1.9; color: #444; margin-bottom: 30px; background: #FFF5F0; padding: 30px; border-radius: 12px; border-left: 6px solid #E67817; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin: 30px 0; }
+        .service-card { background: #FFF5F0; padding: 30px; border-radius: 15px; border: 2px solid #FFE0D6; transition: all 0.3s; }
+        .service-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(230, 120, 23, 0.2); border-color: #E67817; }
+        .service-card h3 { color: #E67817; margin-bottom: 12px; font-size: 1.4em; font-weight: 600; }
+        .service-card p { color: #555; line-height: 1.7; font-size: 1.05em; }
+        .benefits-list { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 3px 20px rgba(0,0,0,0.08); }
+        .benefit-item { display: flex; align-items: flex-start; margin-bottom: 25px; padding: 20px; background: #FFF5F0; border-radius: 10px; border-left: 4px solid #E67817; transition: all 0.3s; }
+        .benefit-item:hover { background: #FFE0D6; transform: translateX(5px); }
+        .benefit-icon { font-size: 2.2em; margin-right: 20px; min-width: 50px; }
+        .benefit-text h4 { color: #E67817; margin-bottom: 8px; font-size: 1.3em; font-weight: 600; }
+        .benefit-text p { color: #555; line-height: 1.7; font-size: 1.05em; }
+        .steps-box { background: #FFF5F0; padding: 35px; border-radius: 15px; margin: 30px 0; border: 3px solid #E67817; }
+        .steps-box h3 { color: #E67817; font-size: 1.6em; margin-bottom: 20px; font-weight: 700; }
+        .steps-box p { color: #555; line-height: 1.8; margin-bottom: 15px; font-size: 1.05em; }
+        .steps-box ul { margin: 20px 0 20px 25px; color: #555; line-height: 1.9; }
+        .steps-box li { margin-bottom: 10px; font-size: 1.05em; }
+        .steps-box strong { color: #E67817; }
+        .growth-box { background: white; padding: 35px; border-radius: 15px; margin: 30px 0; border: 2px solid #FFE0D6; }
+        .growth-box h3 { color: #E67817; font-size: 1.6em; margin-bottom: 20px; font-weight: 700; }
+        .growth-strategies { display: grid; gap: 20px; margin-top: 20px; }
+        .strategy-item { background: #FFF5F0; padding: 25px; border-radius: 12px; border-left: 5px solid #E67817; }
+        .strategy-item h4 { color: #E67817; margin-bottom: 10px; font-size: 1.25em; font-weight: 600; }
+        .strategy-item p { color: #555; line-height: 1.7; font-size: 1.05em; }
+        .partnership-box { background: linear-gradient(135deg, #E67817 0%, #F28C28 100%); color: white; padding: 35px; border-radius: 15px; margin: 30px 0; box-shadow: 0 8px 25px rgba(230, 120, 23, 0.3); }
+        .partnership-box h3 { font-size: 1.8em; margin-bottom: 18px; font-weight: 700; }
+        .partnership-box p { line-height: 1.9; font-size: 1.1em; margin-bottom: 15px; }
+        .marketing-importance { background: #FFF5F0; padding: 35px; border-radius: 15px; margin: 30px 0; border: 2px solid #E67817; }
+        .marketing-importance h3 { color: #E67817; font-size: 1.7em; margin-bottom: 20px; font-weight: 700; }
+        .marketing-importance p { color: #555; line-height: 1.8; margin-bottom: 15px; font-size: 1.05em; }
+        .highlight-box { background: white; padding: 25px; border-radius: 10px; margin-top: 20px; border-left: 5px solid #E67817; }
+        .niche-section { background: #FFF5F0; padding: 35px; border-radius: 15px; margin-bottom: 40px; border: 3px solid #E67817; }
+        .niche-title { color: #E67817; font-size: 1.8em; margin-bottom: 20px; font-weight: 700; display: flex; align-items: center; gap: 15px; }
+        .niche-icon { font-size: 2em; }
+        .campaign-item { background: white; padding: 30px; margin-top: 20px; border-radius: 12px; border-left: 5px solid #E67817; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .campaign-item h4 { color: #E67817; font-size: 1.4em; margin-bottom: 15px; font-weight: 600; }
+        .campaign-item p { color: #555; line-height: 1.8; margin-bottom: 12px; font-size: 1.05em; }
+        .campaign-item strong { color: #333; }
+        .timeline { position: relative; padding: 20px 0; }
+        .timeline-item { display: flex; margin-bottom: 35px; position: relative; }
+        .timeline-marker { min-width: 90px; height: 90px; background: linear-gradient(135deg, #E67817 0%, #F28C28 100%); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1em; margin-right: 25px; box-shadow: 0 6px 20px rgba(230, 120, 23, 0.3); text-align: center; padding: 10px; }
+        .timeline-content { flex: 1; background: #FFF5F0; padding: 25px; border-radius: 12px; border-left: 5px solid #E67817; }
+        .timeline-content h4 { color: #E67817; margin-bottom: 12px; font-size: 1.4em; font-weight: 600; }
+        .timeline-content p { color: #555; line-height: 1.7; font-size: 1.05em; }
+        .meeting-box { margin-top: 15px; padding: 15px; background: white; border-radius: 8px; border-left: 4px solid #E67817; }
+        .cta-section { background: linear-gradient(135deg, #E67817 0%, #F28C28 100%); color: white; padding: 45px; border-radius: 15px; text-align: center; margin-top: 50px; }
+        .cta-section h3 { font-size: 2.2em; margin-bottom: 18px; font-weight: 700; }
+        .cta-section p { font-size: 1.25em; margin-bottom: 30px; opacity: 0.95; line-height: 1.6; }
+        .cta-button { display: inline-block; background: white; color: #E67817; padding: 18px 45px; border-radius: 35px; font-size: 1.3em; font-weight: 700; text-decoration: none; transition: all 0.3s; cursor: pointer; border: none; box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
+        .cta-button:hover { transform: scale(1.08); box-shadow: 0 10px 30px rgba(255,255,255,0.4); }
+        .legal-section { background: #FFF5F0; padding: 40px; border-radius: 15px; margin: 40px 0; border: 3px solid #E67817; text-align: center; }
+        .legal-section h3 { color: #E67817; font-size: 2em; margin-bottom: 20px; font-weight: 700; }
+        .legal-section p { color: #555; line-height: 1.8; font-size: 1.15em; margin-bottom: 25px; }
+        .pdf-button { position: fixed; bottom: 30px; right: 30px; background: linear-gradient(135deg, #E67817 0%, #F28C28 100%); color: white; padding: 15px 25px; border-radius: 50px; font-size: 1.1em; font-weight: 700; border: none; cursor: pointer; box-shadow: 0 5px 20px rgba(230, 120, 23, 0.4); z-index: 1000; display: flex; align-items: center; gap: 10px; transition: all 0.3s; }
+        .pdf-button:hover { transform: scale(1.05); box-shadow: 0 8px 30px rgba(230, 120, 23, 0.5); }
+        @media print { .pdf-button { display: none; } }
+        @media (max-width: 768px) { 
+            .header h1 { font-size: 1.8em; } 
+            .header .brand { font-size: 2.5em; }
+            .header p { font-size: 1em; }
+            .services-grid { grid-template-columns: 1fr; } 
+            .timeline-item { flex-direction: column; } 
+            .timeline-marker { margin-bottom: 15px; width: 100%; height: auto; padding: 15px; border-radius: 10px; }
+            .content { padding: 20px; }
+            .section { margin-bottom: 30px; }
+            .section-title { font-size: 1.5em; }
+            .intro-text { padding: 20px; font-size: 1em; }
+            .service-card { padding: 20px; }
+            .service-card h3 { font-size: 1.2em; }
+            .benefit-item { flex-direction: column; padding: 15px; }
+            .benefit-icon { margin-bottom: 10px; margin-right: 0; }
+            .steps-box { padding: 20px; }
+            .steps-box h3 { font-size: 1.3em; }
+            .growth-strategies { gap: 15px; }
+            .strategy-item { padding: 15px; }
+            .strategy-item h4 { font-size: 1.1em; }
+            .partnership-box { padding: 20px; }
+            .partnership-box h3 { font-size: 1.4em; }
+            .marketing-importance { padding: 20px; }
+            .marketing-importance h3 { font-size: 1.4em; }
+            .highlight-box { padding: 15px; }
+            .niche-section { padding: 20px; }
+            .niche-title { font-size: 1.4em; flex-direction: column; align-items: flex-start; gap: 10px; }
+            .campaign-item { padding: 20px; }
+            .campaign-item h4 { font-size: 1.2em; }
+            .timeline-content { padding: 15px; }
+            .timeline-content h4 { font-size: 1.2em; }
+            .meeting-box { padding: 10px; font-size: 0.95em; }
+            .cta-section { padding: 25px; }
+            .cta-section h3 { font-size: 1.6em; }
+            .cta-section p { font-size: 1em; }
+            .cta-button { padding: 15px 30px; font-size: 1.1em; }
+            .legal-section { padding: 25px; }
+            .legal-section h3 { font-size: 1.6em; }
+            .legal-section p { font-size: 1em; }
+            img[alt="IArte Logo"] { position: relative !important; left: auto !important; top: auto !important; margin-bottom: 15px; }
+            input[type="text"] { width: 100px !important; font-size: 0.9em !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header" style="position: relative;">
+            <img src="https://i.imgur.com/auU7iyN.png" alt="IArte Logo" width="90" height="90" style="border-radius: 18px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); position: absolute; left: 50px; top: 50px;">
+            <div class="brand" style="text-align: center; padding-top: 20px;"><span style="background: white; color: #E67817; padding: 2px 8px; border-radius: 20px; margin-right: 2px; font-weight: 800;">ia</span><span style="font-weight: 700;">help.me</span></div>
+            <h1>Plano Estratégico Anual</h1>
+            <p>Transformação Digital Completa + Estratégia de Marketing</p>
+            <div style="margin-top: 25px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                <p style="font-size: 1.3em; margin-bottom: 10px;">Nome da Empresa:</p>
+                <input type="text" style="width: 100%; font-size: 1.4em; font-weight: 700; border: none; border-bottom: 2px solid white; background: transparent; color: white; padding: 5px 0; outline: none;" placeholder="Digite o nome da empresa">
+            </div>
+        </div>
+        <div class="content">
+            <div class="section">
+                <div class="intro-text">
+                    <strong>Bem-vindo ao futuro do seu negócio!</strong><br><br>
+                    Este é um plano de crescimento concreto e estratégico que posiciona sua empresa na vanguarda da transformação digital. Aqui você encontrará não apenas ferramentas, mas um roteiro passo a passo de implementação e estratégias práticas adaptadas ao seu segmento de mercado.
+                </div>
+            </div>
+            <div class="section">
+                <h2 class="section-title">🎯 Sua Plataforma Digital Completa</h2>
+                <div class="intro-text">
+                    <p>Com o <strong>IA help.me</strong>, você terá à disposição um ecossistema digital completo e integrado, projetado para transformar a forma como você se comunica com seus clientes e gerencia seu negócio.</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card"><h3>🌐 Site com IA</h3><p>Presença digital profissional com atendimento automatizado 24/7, convertendo visitantes em clientes qualificados.</p></div>
+                    <div class="service-card"><h3>📱 Flyer Digital com IA</h3><p>Materiais promocionais interativos que respondem dúvidas instantaneamente e capturam leads qualificados.</p></div>
+                    <div class="service-card"><h3>🛍️ Vitrine de Produtos com IA</h3><p>Catálogo inteligente que expõe produtos e faz o atendimento dos pedidos.</p></div>
+                    <div class="service-card"><h3>💬 Link de Atendimento IA</h3><p>Atendimento personalizado instantâneo em qualquer canal, qualificando e direcionando leads.</p></div>
+                    <div class="service-card"><h3>📊 CRM Digital</h3><p>Gestão inteligente de clientes com automação de follow-up e análise de comportamento.</p></div>
+                    <div class="service-card"><h3>⚖️ SAJ - Suporte Jurídico</h3><p>Apoio e suporte jurídico completo, com possibilidade de encaminhar demandas diretamente pela plataforma.</p></div>
+                </div>
+                <div class="section" style="margin-top: 40px;">
+                    <h3 class="section-title">🎁 Benefícios Estratégicos do Plano</h3>
+                    <div class="benefits-list">
+                        <div class="benefit-item"><div class="benefit-icon">⚡</div><div class="benefit-text"><h4>Redução de Custos Operacionais</h4><p>Automação do atendimento reduz custos com equipe em até 70%, liberando recursos para investir em crescimento e expansão.</p></div></div>
+                        <div class="benefit-item"><div class="benefit-icon">🎯</div><div class="benefit-text"><h4>Aumento de Conversão</h4><p>Atendimento instantâneo 24/7 aumenta a taxa de conversão em média 78%, capturando oportunidades que seriam perdidas em horários sem atendimento humano.</p></div></div>
+                        <div class="benefit-item"><div class="benefit-icon">📈</div><div class="benefit-text"><h4>Crescimento Escalável</h4><p>Infraestrutura que cresce com seu negócio, atendendo 10 ou 10.000 clientes simultaneamente com a mesma qualidade e eficiência.</p></div></div>
+                        <div class="benefit-item"><div class="benefit-icon">💡</div><div class="benefit-text"><h4>Inteligência de Mercado</h4><p>Dados e insights sobre comportamento do cliente em tempo real, identificando oportunidades e tendências antes da concorrência.</p></div></div>
+                        <div class="benefit-item"><div class="benefit-icon">🏆</div><div class="benefit-text"><h4>Vantagem Competitiva</h4><p>Posicionamento como empresa inovadora e tecnológica, diferenciando-se em um mercado cada vez mais competitivo.</p></div></div>
+                        <div class="benefit-item"><div class="benefit-icon">🤝</div><div class="benefit-text"><h4>Experiência do Cliente Premium</h4><p>Atendimento rápido, personalizado e eficiente aumenta significativamente a satisfação e fidelização dos clientes.</p></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="section">
+                <h2 class="section-title">👣 Primeiros Passos</h2>
+                <div class="steps-box">
+                    <h3>🎨 Aprovação dos Materiais Digitais</h3>
+                    <p>O primeiro passo é fundamental para o sucesso do projeto. Você precisará <strong>aprovar os materiais digitais iniciais</strong> que serão a base da sua presença online:</p>
+                    <ul>
+                        <li><strong>Site institucional</strong> - Sua vitrine profissional na internet</li>
+                        <li><strong>Vitrine de produtos</strong> - Catálogo digital completo e inteligente</li>
+                        <li><strong>Flyer digital</strong> - Material promocional interativo</li>
+                        <li><strong>Assistente IA</strong> - Configuração e personalização do atendimento</li>
+                    </ul>
+                    <p style="margin-top: 20px;"><strong>⚠️ Importante:</strong> Sua participação ativa nesta fase é essencial. Revisaremos juntos cada elemento para garantir que tudo reflita perfeitamente a identidade do seu negócio.</p>
+                </div>
+                <div class="steps-box" style="margin-top: 25px;">
+                    <h3>🎓 Autonomia e Capacitação</h3>
+                    <p>Acreditamos que você deve ter <strong>total controle sobre suas ferramentas digitais</strong>. Por isso, vamos capacitá-lo para que possa:</p>
+                    <ul>
+                        <li>Atualizar informações do site quando necessário</li>
+                        <li>Adicionar ou modificar produtos na vitrine</li>
+                        <li>Editar o flyer digital com novas promoções</li>
+                        <li>Ajustar respostas da assistente IA conforme seu negócio evolui</li>
+                        <li>Acessar e interpretar relatórios de desempenho</li>
+                    </ul>
+                    <p style="margin-top: 20px;"><strong>🎯 Objetivo:</strong> Você não ficará dependente de terceiros para fazer alterações simples e urgentes. Terá a liberdade de ajustar sua presença digital sempre que precisar, mantendo tudo atualizado e alinhado com as necessidades do momento.</p>
+                </div>
+            </div>
+            <div class="section">
+                <h2 class="section-title">🌱 Crescimento Orgânico com IA help.me</h2>
+                <div class="growth-box">
+                    <h3>Como Você Impulsiona Seu Negócio de Forma Orgânica</h3>
+                    <p style="color: #555; margin-bottom: 25px; line-height: 1.8;">Com as ferramentas do <strong>IA help.me</strong>, você tem o poder de crescer organicamente, sem depender exclusivamente de publicidade paga. Aqui estão as principais estratégias que você pode implementar imediatamente:</p>
+                    <div class="growth-strategies">
+                        <div class="strategy-item"><h4>📲 Redes Sociais</h4><p>Adicione o link do seu site em todas as suas redes sociais (Instagram, Facebook, LinkedIn). Coloque na bio, nos stories fixados e em posts estratégicos.</p></div>
+                        <div class="strategy-item"><h4>💬 WhatsApp Estratégico</h4><p>Envie o flyer digital e a vitrine de produtos diretamente para seus clientes atuais e potenciais via WhatsApp.</p></div>
+                        <div class="strategy-item"><h4>🔗 Assistente IA em Todos os Pontos de Contato</h4><p>Fixe o link da assistente IA em todos os seus canais de comunicação: assinatura de e-mail, mensagens automáticas de WhatsApp, cartão de visitas digital, materiais impressos (com QR Code), fachada da loja e embalagens de produtos.</p></div>
+                        <div class="strategy-item"><h4>📸 Conteúdo Orgânico nas Redes</h4><p>Publique regularmente sobre seus produtos/serviços nas redes sociais, sempre incluindo o link do site ou da vitrine de produtos.</p></div>
+                        <div class="strategy-item"><h4>👥 Marketing de Indicação</h4><p>Incentive seus clientes satisfeitos a compartilharem seu site e flyer digital com amigos e familiares.</p></div>
+                        <div class="strategy-item"><h4>📧 E-mail Marketing</h4><p>Inclua links para seu site, vitrine de produtos e assistente IA em todos os e-mails que enviar.</p></div>
+                        <div class="strategy-item"><h4>🎯 Google Meu Negócio</h4><p>Adicione o link do seu site no perfil do Google Meu Negócio. Isso aumenta sua visibilidade nas buscas locais.</p></div>
+                        <div class="strategy-item"><h4>🏪 Ponto de Venda Físico</h4><p>Se você tem loja física, coloque QR Codes estratégicos: na vitrine, no balcão, nas mesas, nos produtos.</p></div>
+                        <div class="strategy-item"><h4>🤝 Parcerias Locais</h4><p>Faça parcerias com negócios complementares da sua região e compartilhem os links uns dos outros.</p></div>
+                    </div>
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <p style="color: #E67817; font-weight: 700; font-size: 1.15em; margin-bottom: 10px;">💡 Dica de Ouro:</p>
+                        <p style="color: #555; line-height: 1.8;">A consistência é a chave do crescimento orgânico. Quanto mais você divulgar seus links em diferentes canais, mais tráfego qualificado receberá. E com a IA atendendo 24/7, você não perde nenhuma oportunidade!</p>
+                    </div>
+                </div>
+            </div>
+            <div class="section">
+                <h2 class="section-title">🤝 Parceria Estratégica IArte</h2>
+                <div class="partnership-box">
+                    <h3>🎨 Agência de Publicidade IArte</h3>
+                    <p>Para maximizar o retorno do seu investimento em tecnologia, firmamos uma parceria estratégica com a <strong>IArte Agência de Publicidade</strong>. Juntos, oferecemos uma solução 360º: tecnologia de ponta com estratégias de marketing comprovadas.</p>
+                    <p>Enquanto a IA help.me cuida da infraestrutura digital e automação inteligente, a IArte desenvolve campanhas criativas e assertivas para atrair, engajar e converter seu público-alvo em clientes fiéis.</p>
+                </div>
+                <div class="marketing-importance">
+                    <h3>🚀 A Importância do Marketing Digital para Alavancar Negócios</h3>
+                    <p style="font-size: 1.15em; margin-bottom: 20px;"><strong>O marketing digital não é mais opcional - é essencial para a sobrevivência e crescimento de qualquer negócio.</strong></p>
+                    <p>Vivemos em uma era onde <strong>mais de 80% dos consumidores pesquisam online antes de comprar</strong>, seja produtos ou serviços. Se seu negócio não está presente e ativo no ambiente digital, você está perdendo oportunidades valiosas para concorrentes que investem nessa presença.</p>
+                    <div class="highlight-box" style="margin-top: 25px;">
+                        <h4 style="color: #E67817; margin-bottom: 15px; font-size: 1.3em;">🎯 Por que o Marketing Digital é Fundamental?</h4>
+                        <p style="margin-bottom: 15px;"><strong>1. Alcance Ilimitado:</strong> Diferente de mídias tradicionais, o marketing digital permite que você alcance clientes em qualquer lugar, a qualquer momento.</p>
+                        <p style="margin-bottom: 15px;"><strong>2. Custo-Benefício Superior:</strong> Campanhas digitais bem estruturadas têm ROI muito maior que publicidade tradicional.</p>
+                        <p style="margin-bottom: 15px;"><strong>3. Mensuração Precisa:</strong> Você sabe exatamente quantas pessoas viram seu anúncio, clicaram, converteram e quanto cada cliente custou.</p>
+                        <p style="margin-bottom: 15px;"><strong>4. Segmentação Inteligente:</strong> Você alcança exatamente quem tem interesse no seu produto/serviço.</p>
+                        <p style="margin-bottom: 15px;"><strong>5. Relacionamento Contínuo:</strong> Marketing digital permite construir relacionamentos duradouros com clientes.</p>
+                        <p style="margin-bottom: 15px;"><strong>6. Velocidade e Agilidade:</strong> Campanhas podem ser criadas, lançadas e ajustadas em questão de horas.</p>
+                        <p style="margin-bottom: 15px;"><strong>7. Competitividade:</strong> Negócios que investem em marketing digital crescem mais rápido.</p>
+                    </div>
+                    <div class="highlight-box" style="margin-top: 25px; background: #E67817; color: white;">
+                        <p style="font-size: 1.15em; line-height: 1.8;"><strong>💰 Resultado Comprovado:</strong> Empresas que investem consistentemente em marketing digital reportam crescimento médio de 2,5x a 4x no faturamento no primeiro ano. Este não é um gasto, é o investimento mais inteligente que você pode fazer no futuro do seu negócio.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="section">
+                <h2 class="section-title">📢 Estratégias de Publicidade por Segmento</h2>
+                <p style="color: #555; font-size: 1.1em; margin-bottom: 30px; line-height: 1.8;">Cada segmento precisa de uma abordagem específica que fale diretamente com seu público-alvo. Veja abaixo as campanhas mais efetivas:</p>
+                <div class="niche-section">
+                    <div class="niche-title"><span class="niche-icon">🚗</span><span>Setor Automotivo</span></div>
+                    <div class="campaign-item">
+                        <h4>Campanha: "Venda, Troca ou Financiamento Inteligente"</h4>
+                        <p><strong>Por que funciona:</strong> Atinge o cliente em três momentos decisivos da jornada de compra.</p>
+                        <p><strong>Como executamos:</strong></p>
+                        <p>• <strong>Google Ads:</strong> Anúncios para "vender carro usado", "troca de veículo" e "financiamento de carro".</p>
+                        <p>• <strong>Meta Ads:</strong> Vídeos de 15 segundos mostrando o processo simples de avaliação, troca e financiamento.</p>
+                        <p>• <strong>IA:</strong> Atendimento de inteligência artificial vinculado em todos os anúncios captando oportunidades e vendas 24/7 e ainda, com a possibilidade de ver os leads/resultado dentro do seu painel IA help.me.</p>
+                        <p>• <strong>Material Físico:</strong> Flyers, cartões e outdoors com QR Code vinculado à IA atendendo.</p>
+                        <p><strong>Resultado:</strong> 40-60 leads qualificados por mês.</p>
+                    </div>
+                </div>
+                <div class="niche-section">
+                    <div class="niche-title"><span class="niche-icon">👕</span><span>Loja de Roupas</span></div>
+                    <div class="campaign-item">
+                        <h4>Campanha: "Personal Shopper Virtual 24/7"</h4>
+                        <p><strong>Por que funciona:</strong> Hoje 90% das pessoas compram roupas de forma online e se sua loja não estiver no mundo digital você está perdendo dinheiro todo dia. Além disso, é necessário uma boa atração e um bom atendimento para retenção desses clientes.</p>
+                        <p><strong>Como executamos:</strong></p>
+                        <p>• <strong>Instagram & Facebook Ads:</strong> Carrosséis mostrando looks completos, stories interativos com enquetes de estilo.</p>
+                        <p>• <strong>Google Shopping:</strong> Seus produtos aparecem diretamente na busca do Google com foto, preço e link para compra.</p>
+                        <p>• <strong>IA:</strong> Todos os anúncios são vinculados com atendimento de inteligência artificial, gerando leads com o empresário dormindo.</p>
+                        <p>• <strong>Material Físico:</strong> Sacolas com QR Code vinculado ao site possibilitando o remarketing das clientes, cartões de visita da loja com QR Code vinculado à vitrine de produtos, flyers promocionais com QR Code vinculado ao flyer digital com atendimento IA.</p>
+                        <p><strong>Resultado:</strong> 40-60 conversas qualificadas por mês.</p>
+                    </div>
+                </div>
+                <div class="niche-section">
+                    <div class="niche-title"><span class="niche-icon">🛒</span><span>Loja de Produtos</span></div>
+                    <div class="campaign-item">
+                        <h4>Campanha: "Clube de Vantagens e Ofertas Exclusivas"</h4>
+                        <p><strong>Por que funciona:</strong> Hoje se uma loja não oferece formas online de compra e posicionamento digital ela está praticamente fora do mercado. Além de não gerar identidade visual, recorrência de compra e criar exclusividade e urgência para seus clientes.</p>
+                        <p><strong>Como executamos:</strong></p>
+                        <p>• <strong>Meta Ads:</strong> Vídeos mostrando produtos em promoção exclusiva para membros do clube. Call-to-action: "Cadastre-se grátis e ganhe 20% na primeira compra".</p>
+                        <p>• <strong>Google Ads:</strong> Anúncios para "loja de produtos [X] perto de mim" e busca de produtos específicos com destaque para "entrega rápida".</p>
+                        <p>• <strong>IA:</strong> Atendimento de inteligência artificial vinculado a todos os anúncios 24/7.</p>
+                        <p>• <strong>Material Físico:</strong> Antes a loja poderia fazer somente um banner ou um flyer para cada produto, agora ela pode fazer um banner e um flyer com QR Code vinculado direto à vitrine de produtos IA help.me na qual há vantagens e ofertas exclusivas.</p>
+                        <p><strong>Resultado:</strong> 60-100 visitas novas no site por mês. Recompra 30-40%.</p>
+                    </div>
+                </div>
+                <div class="niche-section">
+                    <div class="niche-title"><span class="niche-icon">🍕</span><span>Restaurantes e Delivery</span></div>
+                    <div class="campaign-item">
+                        <h4>Campanha: "Já Pensou em Encomendar uma Pizza Qualquer Hora do Seu Dia?"</h4>
+                        <p><strong>Por que funciona:</strong> Hoje os empresários só conseguem vender seus produtos alimentícios no horário de funcionamento do estabelecimento. Já imaginou poder vender o seu alimento qualquer hora do dia, sete dias por semana através da IA?</p>
+                        <p><strong>Como executamos:</strong></p>
+                        <p>• <strong>Google Ads:</strong> Anunciamos a vitrine digital como cardápio, além de "delivery [comida] perto de mim". Aparecer quando a pessoa está com fome.</p>
+                        <p>• <strong>Instagram & Facebook Ads:</strong> Vídeos apetitosos dos pratos e stories mostrando a facilidade de pedir.</p>
+                        <p>• <strong>IA:</strong> Recebe pedidos 24/7.</p>
+                        <p>• <strong>Material Físico:</strong> Imã de geladeira com QR Code vinculado à IA para pedidos, adesivo na embalagem com QR Code vinculado à vitrine de produtos.</p>
+                        <p><strong>Resultado:</strong> Possibilidade de 10-30 pedidos novos por mês.</p>
+                    </div>
+                </div>
+                <div class="niche-section">
+                    <div class="niche-title"><span class="niche-icon">💅</span><span>Salões e Estética</span></div>
+                    <div class="campaign-item">
+                        <h4>Campanha: "Mude para que sua Beleza Externa Acompanhe o que Tem Dentro"</h4>
+                        <p><strong>Por que funciona:</strong> Você chama para a ação e alcança diversos perfis de clientes atraindo mais pessoas para o seu salão ou clínica.</p>
+                        <p><strong>Como executamos:</strong></p>
+                        <p>• <strong>Instagram & Facebook Ads:</strong> Vídeos e fotos de antes/depois de clientes reais. Segmentação hiper-local para mulheres 25-55 anos.</p>
+                        <p>• <strong>Google Ads:</strong> Anúncios para "salão de beleza [bairro]", "tratamento capilar", "manicure perto de mim".</p>
+                        <p>• <strong>IA:</strong> Agenda horários e tira dúvidas.</p>
+                        <p>• <strong>Material Físico:</strong> Banners em academias, farmácias e lojas de roupas próximas com QR Code vinculado ao site e vitrine de produtos digitais com atendimento IA.</p>
+                        <p><strong>Resultado:</strong> Possibilidade de 10-30 agendamentos novos por mês + recorrência.</p>
+                    </div>
+                </div>
+                <div class="niche-section">
+                    <div class="niche-title"><span class="niche-icon">🏥</span><span>Setor da Área da Saúde</span></div>
+                    <div class="campaign-item">
+                        <h4>Campanha: "Cuidar da Sua Saúde Nunca Foi Tão Fácil"</h4>
+                        <p><strong>Por que funciona:</strong> Pacientes buscam praticidade e rapidez no agendamento de consultas. Com a IA, você oferece agendamento 24/7, reduz drasticamente o tempo de espera no telefone, oferece contratação com facilidade e possibilidade de contratar o plano de saúde 24/7.</p>
+                        <p><strong>Como executamos:</strong></p>
+                        <p>• <strong>Google Ads:</strong> Anúncios para "clínica [especialidade] perto de mim", "consulta [especialidade] [bairro]", "agendar consulta online".</p>
+                        <p>• <strong>Instagram & Facebook Ads:</strong> Vídeos informativos sobre os serviços, depoimentos de pacientes e posts educativos sobre saúde.</p>
+                        <p>• <strong>IA:</strong> Agenda consultas, tira dúvidas sobre procedimentos e possibilita a contratação de planos através da IA, da vitrine de produtos e do site.</p>
+                        <p>• <strong>Material Físico:</strong> Cartões de visita e folders com QR Code vinculado ao agendamento via IA. Banners na recepção para agendamento de retorno. Flyers com QR Code da IA atendendo clientes novos para contratação.</p>
+                        <p><strong>Resultado:</strong> 30-80 clientes novos por mês e aumento do fluxo de agendamentos de consultas, exames e cirurgias. Redução de 70% em ligações para agendamento e compra de plano de saúde.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="section">
+                <h2 class="section-title">🗓️ Cronograma de Implementação e Reuniões</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker">Mês 1</div>
+                        <div class="timeline-content">
+                            <h4>Configuração e Lançamento</h4>
+                            <p>Setup completo da plataforma IA help.me, treinamento da IA, personalização do atendimento, criação dos materiais, capacitação para uso autônomo e lançamento da campanha principal do seu segmento.</p>
+                            <div class="meeting-box">
+                                <strong>📅 Reunião de Implementação:</strong> Dia <input type="text" style="width: 120px; border: none; border-bottom: 1px solid #E67817; background: transparent; text-align: center; font-size: 1em;" placeholder="__/__/____"> às <input type="text" style="width: 60px; border: none; border-bottom: 1px solid #E67817; background: transparent; text-align: center; font-size: 1em;" placeholder="__:__"><br>
+                                <strong>⏱️ Duração:</strong> 30 minutos<br>
+                                <strong>📋 Pauta:</strong> Inclusão e adaptação ao digital e agendamento das reuniões do restante do ano com possibilidade de alteração com aviso prévio de 2 dias.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker">Mês 2</div>
+                        <div class="timeline-content">
+                            <h4>Primeiras Otimizações</h4>
+                            <p>Análise dos resultados iniciais, identificação de pontos de melhoria, ajustes nas campanhas digitais e físicas, otimização da IA baseada nas interações reais dos clientes.</p>
+                            <div class="meeting-box">
+                                <strong>📅 Reunião de Alinhamento:</strong> Dia <input type="text" style="width: 120px; border: none; border-bottom: 1px solid #E67817; background: transparent; text-align: center; font-size: 1em;" placeholder="__/__/____"> às <input type="text" style="width: 60px; border: none; border-bottom: 1px solid #E67817; background: transparent; text-align: center; font-size: 1em;" placeholder="__:__"><br>
+                                <strong>⏱️ Duração:</strong> 5-7 minutos<br>
+                                <strong>📊 Relatório comparativo de Uso Digital mês 1 vs mês 2</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker">Mês 3</div>
+                        <div class="timeline-content">
+                            <h4>Expansão e Escala</h4>
+                            <p>Aumentar investimento nas campanhas de maior ROI, expandir alcance geográfico, testar novos canais e intensificar ações orgânicas.</p>
+                            <div class="meeting-box">
+                                <strong>📅 Reunião Estratégica:</strong> Dia <input type="text" style="width: 120px; border: none; border-bottom: 1px solid #E67817; background: transparent; text-align: center; font-size: 1em;" placeholder="__/__/____"> às <input type="text" style="width: 60px; border: none; border-bottom: 1px solid #E67817; background: transparent; text-align: center; font-size: 1em;" placeholder="__:__"><br>
+                                <strong>⏱️ Duração:</strong> 5-7 minutos<br>
+                                <strong>📊 Relatório trimestral + recomendações para próximo período</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker">Meses<br>4-6</div>
+                        <div class="timeline-content">
+                            <h4>Consolidação</h4>
+                            <p>Operação rodando com eficiência, campanhas otimizadas, crescimento orgânico consolidado. Reuniões mensais: dia <input type="text" style="width: 120px; border: none; border-bottom: 1px solid #E67817; background: transparent; text-align: center; font-size: 1em;" placeholder="__/__/____"> às <input type="text" style="width: 60px; border: none; border-bottom: 1px solid #E67817; background: transparent; text-align: center; font-size: 1em;" placeholder="__:__"> (5-7 min) com relatórios de uso digital completos.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker">Meses<br>7-9</div>
+                        <div class="timeline-content">
+                            <h4>Crescimento Acelerado</h4>
+                            <p>Foco em escalar resultados, novos testes estratégicos, campanhas sazonais. Reuniões mensais: dia <input type="text" style="width: 120px; border: none; border-bottom: 1px solid #E67817; background: transparent; text-align: center; font-size: 1em;" placeholder="__/__/____"> às <input type="text" style="width: 60px; border: none; border-bottom: 1px solid #E67817; background: transparent; text-align: center; font-size: 1em;" placeholder="__:__"> (5-7 min) com métricas de crescimento e ROI detalhado.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker">Meses<br>10-12</div>
+                        <div class="timeline-content">
+                            <h4>Maturidade e Planejamento Futuro</h4>
+                            <p>Operação madura, resultados previsíveis, planejamento estratégico para o próximo ano. Reunião final: dia <input type="text" style="width: 120px; border: none; border-bottom: 1px solid #E67817; background: transparent; text-align: center; font-size: 1em;" placeholder="__/__/____"> às <input type="text" style="width: 60px; border: none; border-bottom: 1px solid #E67817; background: transparent; text-align: center; font-size: 1em;" placeholder="__:__"> com apresentação completa de ROI anual e estratégia 2027.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cta-section">
+                <h3>🌟 Pronto para Transformar Seu Negócio?</h3>
+                <p>Este é o momento de liderar, não de seguir. Empresas que investem em transformação digital hoje dominam o mercado amanhã. Vamos construir juntos o futuro do seu negócio!</p>
+                <button class="cta-button">Pesquisar Campanhas Ativas</button>
+            </div>
+            <div class="legal-section">
+                <h3>⚖️ Pronto para Crescer com Segurança?</h3>
+                <p>Todo crescimento empresarial traz questões legais: contratos, regulamentações, proteção de marca, relações trabalhistas e muito mais. Com o <strong>SAJ integrado à plataforma IA help.me</strong>, você tem suporte jurídico sempre que precisar.</p>
+                <p style="margin-bottom: 0;"><strong>Agende sua próxima reunião com o nosso time jurídico</strong> e garanta que seu negócio cresça de forma segura e protegida.</p>
+                <button class="cta-button" style="margin-top: 25px;">Agendar Consultoria Jurídica</button>
+            </div>
+        </div>
+    </div>
+    
+    <button class="pdf-button" onclick="gerarPDF()">
+        📄 Gerar PDF
+    </button>
+
+    <script>
+        function gerarPDF() {
+            const elemento = document.querySelector('.container');
+            const nomeEmpresa = document.querySelector('input[placeholder="Digite o nome da empresa"]').value || 'Empresa';
+            
+            const opt = {
+                margin: 10,
+                filename: 'Plano_Estrategico_' + nomeEmpresa.replace(/\s+/g, '_') + '.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+            
+            document.querySelector('.pdf-button').style.display = 'none';
+            
+            html2pdf().set(opt).from(elemento).save().then(function() {
+                document.querySelector('.pdf-button').style.display = 'flex';
+            });
+        }
+    </script>
+</body>
+</html>
